@@ -1,0 +1,199 @@
+/* Charity: water Brand Colors & Fonts
+
+Primary Colors:
+- Yellow:     #FFC907
+- Blue:       #2E9DF7
+
+Secondary Colors:
+- Light Blue: #8BD1CB
+- Green:      #4FCB53
+- Orange:     #FF902A
+- Red:        #F5402C
+- Dark Green: #159A48
+- Pink:       #F16061
+
+Fonts:
+- Proxima Nova
+- Avenir
+
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f8ff;
+    font-family: 'Avenir', 'Proxima Nova', Arial, sans-serif;
+}
+
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    width: 100%;
+    max-width: 860px;
+}
+
+.cw-logo {
+    width: 220px;
+    height: auto;
+}
+
+.score-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 800px;
+    padding: 10px 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.timer {
+    flex: 0 1 auto;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#game-container {
+    width: 800px;
+    height: 600px;
+    background-color: #e6f7ff;
+    border: 2px solid #333;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+#start-btn {
+    padding: 8px 20px;
+    background-color: #2E9DF7;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#start-btn:hover {
+    background-color: #1a8ae0;
+}
+
+#start-btn:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+.score {
+    flex: 0 1 auto;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.water-drop {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background-color: #2E9DF7;
+    border-radius: 50%;
+    animation: dropFall linear forwards;
+    transform-origin: center;
+    cursor: pointer;
+    padding: 15px;
+    margin: -15px;
+    transition: transform 0.1s ease;
+}
+
+.water-drop:hover {
+    transform: scale(1.1);
+}
+
+.bad-drop {
+    background-color: #F5402C;
+}
+
+.game-title {
+    color: #FFC907;
+    font-size: 48px;
+    margin-top: 0;
+    margin-bottom: 0;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.15);
+}
+
+.game-tagline {
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+@keyframes dropFall {
+    from {
+        transform: translateY(-20px);
+    }
+    to {
+        transform: translateY(600px);
+    }
+}
+
+.end-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 30px 40px;
+    border-radius: 12px;
+    width: 80%;
+    max-width: 400px;
+}
+
+.end-message.win {
+    background-color: #FFC907;
+    color: #131313;
+}
+
+.end-message.lose {
+    background-color: #2E9DF7;
+    color: #fff;
+}
+
+.end-text {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.end-score {
+    font-size: 18px;
+}
+
+@media (max-width: 850px) {
+    .score-panel, #game-container {
+        width: 95vw;
+    }
+
+    #game-container {
+        height: 70vh;
+    }
+
+    .game-title {
+        font-size: 36px;
+    }
+
+    .cw-logo {
+        width: 160px;
+    }
+}
