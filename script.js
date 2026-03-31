@@ -1,3 +1,12 @@
+// Difficulty settings
+const difficultySettings = {
+  easy:   { timeLimit: 45, winScore: 10,  spawnInterval: 1500, fallDuration: 5,   badChance: 0.15 },
+  normal: { timeLimit: 30, winScore: 20,  spawnInterval: 1000, fallDuration: 4,   badChance: 0.30 },
+  hard:   { timeLimit: 20, winScore: 35,  spawnInterval: 600,  fallDuration: 2.5, badChance: 0.45 },
+};
+
+let selectedDifficulty = "normal";
+
 // Variables to control game state
 let gameRunning = false;
 let dropMaker;
@@ -20,6 +29,16 @@ const loseMessages = [
   "Almost there! Give it another shot!"
 ];
 
+// Difficulty button selection
+document.querySelectorAll(".diff-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (gameRunning) return;
+    selectedDifficulty = btn.dataset.difficulty;
+    document.querySelectorAll(".diff-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+
 // Wait for button click to start the game
 document.getElementById("start-btn").addEventListener("click", startGame);
 
@@ -27,9 +46,11 @@ function startGame() {
   // Prevent multiple games from running at once
   if (gameRunning) return;
 
+  const settings = difficultySettings[selectedDifficulty];
+
   gameRunning = true;
   score = 0;
-  timeLeft = 30;
+  timeLeft = settings.timeLimit;
 
   // Reset display
   document.getElementById("score").textContent = score;
@@ -43,23 +64,24 @@ function startGame() {
   document.getElementById("game-container").innerHTML = "";
 
   document.getElementById("start-btn").disabled = true;
+  document.querySelectorAll(".diff-btn").forEach(b => b.disabled = true);
 
-  // Create new drops every second (1000 milliseconds)
-  dropMaker = setInterval(createDrop, 1000);
+  // Create new drops based on difficulty spawn interval
+  dropMaker = setInterval(() => createDrop(settings), settings.spawnInterval);
 
-  // 30-second countdown timer
+  // Countdown timer
   timerInterval = setInterval(() => {
     timeLeft--;
     document.getElementById("time").textContent = timeLeft;
     if (timeLeft <= 0) {
-      endGame();
+      endGame(settings.winScore);
     }
   }, 1000);
 }
 
-function createDrop() {
-  // Decide if this drop is good or bad (30% chance of bad)
-  const isBad = Math.random() < 0.3;
+function createDrop(settings) {
+  // Decide if this drop is good or bad based on difficulty
+  const isBad = Math.random() < settings.badChance;
 
   // Create a new div element that will be our water drop
   const drop = document.createElement("div");
@@ -76,8 +98,8 @@ function createDrop() {
   const xPosition = Math.random() * (gameWidth - 60);
   drop.style.left = xPosition + "px";
 
-  // Make drops fall for 4 seconds
-  drop.style.animationDuration = "4s";
+  // Fall duration based on difficulty
+  drop.style.animationDuration = `${settings.fallDuration}s`;
 
   // Add the new drop to the game screen
   document.getElementById("game-container").appendChild(drop);
@@ -91,16 +113,21 @@ function createDrop() {
       score++;
     }
     document.getElementById("score").textContent = score;
-    drop.remove();
+
+    // Pop animation before removal
+    drop.classList.add("clicked");
+    drop.addEventListener("animationend", () => drop.remove(), { once: true });
   });
 
   // Remove drops that reach the bottom (weren't clicked)
   drop.addEventListener("animationend", () => {
-    drop.remove();
+    if (!drop.classList.contains("clicked")) {
+      drop.remove();
+    }
   });
 }
 
-function endGame() {
+function endGame(winScore) {
   gameRunning = false;
   clearInterval(dropMaker);
   clearInterval(timerInterval);
@@ -108,12 +135,13 @@ function endGame() {
   // Clear remaining drops
   document.getElementById("game-container").innerHTML = "";
 
-  // Re-enable start button
+  // Re-enable start button and difficulty buttons
   document.getElementById("start-btn").disabled = false;
   document.getElementById("start-btn").textContent = "Play Again";
+  document.querySelectorAll(".diff-btn").forEach(b => b.disabled = false);
 
   // Pick a random message based on win/lose condition
-  const won = score >= 20;
+  const won = score >= winScore;
   const messages = won ? winMessages : loseMessages;
   const message = messages[Math.floor(Math.random() * messages.length)];
 

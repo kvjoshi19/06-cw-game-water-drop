@@ -13,7 +13,7 @@ Secondary Colors:
 - Pink:       #F16061
 
 Fonts:
-- Proxima Nova
+- Proxima Nova (web: Montserrat)
 - Avenir
 
 */
@@ -26,11 +26,12 @@ Fonts:
 
 body {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     background-color: #f0f8ff;
-    font-family: 'Avenir', 'Proxima Nova', Arial, sans-serif;
+    font-family: 'Montserrat', 'Proxima Nova', 'Avenir', Arial, sans-serif;
 }
 
 .game-wrapper {
@@ -41,11 +42,52 @@ body {
     padding: 20px;
     width: 100%;
     max-width: 860px;
+    flex: 1;
 }
 
 .cw-logo {
     width: 220px;
     height: auto;
+}
+
+/* Difficulty selector */
+.difficulty-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.difficulty-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #444;
+}
+
+.diff-btn {
+    padding: 6px 18px;
+    border: 2px solid #2E9DF7;
+    border-radius: 20px;
+    background-color: transparent;
+    color: #2E9DF7;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.diff-btn:hover {
+    background-color: #e6f3ff;
+}
+
+.diff-btn.active {
+    background-color: #2E9DF7;
+    color: #fff;
+}
+
+.diff-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .score-panel {
@@ -82,6 +124,7 @@ body {
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    font-family: inherit;
     font-size: 16px;
     font-weight: bold;
 }
@@ -123,9 +166,22 @@ body {
     background-color: #F5402C;
 }
 
+/* Click pop animation */
+.water-drop.clicked {
+    animation: dropPop 0.25s ease-out forwards !important;
+    pointer-events: none;
+}
+
+@keyframes dropPop {
+    0%   { transform: scale(1);   opacity: 1; }
+    40%  { transform: scale(1.4); opacity: 0.9; }
+    100% { transform: scale(0);   opacity: 0; }
+}
+
 .game-title {
     color: #FFC907;
     font-size: 48px;
+    font-weight: 800;
     margin-top: 0;
     margin-bottom: 0;
     text-align: center;
@@ -178,6 +234,44 @@ body {
 
 .end-score {
     font-size: 18px;
+}
+
+/* Footer */
+.cw-footer {
+    width: 100%;
+    background-color: #131313;
+    color: #ccc;
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.cw-footer p {
+    margin-bottom: 4px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 10px 0;
+}
+
+.footer-links a {
+    color: #FFC907;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-tagline {
+    color: #888;
+    font-size: 12px;
 }
 
 @media (max-width: 850px) {

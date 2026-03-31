@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Water Drop Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,16 +14,33 @@
         <img src="img/cw_logo-horizontal.png" alt="charity: water logo" class="cw-logo">
         <h1 class="game-title">Water Drop</h1>
         <p class="game-tagline">Catch the good drops, avoid the bad ones!</p>
+
+        <div class="difficulty-panel">
+            <span class="difficulty-label">Difficulty:</span>
+            <button class="diff-btn" data-difficulty="easy">Easy</button>
+            <button class="diff-btn active" data-difficulty="normal">Normal</button>
+            <button class="diff-btn" data-difficulty="hard">Hard</button>
+        </div>
+
         <div class="score-panel">
             <div class="score">Score: <span id="score">0</span></div>
             <div class="timer">Time: <span id="time">30</span>s</div>
             <button id="start-btn">Start Game</button>
         </div>
-        
+
         <div id="game-container">
         </div>
     </div>
-    
+
+    <footer class="cw-footer">
+        <p>Help bring clean water to everyone.</p>
+        <div class="footer-links">
+            <a href="https://www.charitywater.org/" target="_blank" rel="noopener">charity: water</a>
+            <a href="https://www.charitywater.org/donate" target="_blank" rel="noopener">Donate Now</a>
+        </div>
+        <p class="footer-tagline">100% of donations fund clean water projects.</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
